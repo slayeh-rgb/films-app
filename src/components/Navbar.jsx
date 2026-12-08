@@ -1,9 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
 import Logo from "./Logo.jsx";
-import { useFavoris } from "../context/FavorisContext.jsx";
+import { useContext } from "react";
+import { FavorisContext } from "../context/FavorisContext.js";
 
 export default function Navbar() {
-  const { ids } = useFavoris();
+  const { ids } = useContext(FavorisContext);
   return (
     <header className="navbar">
       <div className="container navbar__inner">

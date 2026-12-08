@@ -1,13 +1,14 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
-import { useFilms } from "../context/FilmsContext.jsx";
-import { useFavoris } from "../context/FavorisContext.jsx";
+import { FilmContext } from "../context/FilmContext.js";
+import { FavorisContext } from "../context/FavorisContext.js";
 import FilmCard from "../components/FilmCard.jsx";
 import Loader from "../components/Loader.jsx";
 import Message from "../components/Message.jsx";
 
 export default function Favoris() {
-  const { films, loading, error } = useFilms();
-  const { ids } = useFavoris();
+  const { films, loading, error } = useContext(FilmContext);
+  const { ids } = useContext(FavorisContext);
   const favoris = films.filter((f) => ids.includes(String(f.id)));
 
   return (

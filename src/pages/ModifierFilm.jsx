@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import * as api from "../api/filmsApi.js";
-import { useFilms } from "../context/FilmsContext.jsx";
+import { FilmContext } from "../context/FilmContext.js";
 import FilmForm from "../components/FilmForm.jsx";
 import Loader from "../components/Loader.jsx";
 import Message from "../components/Message.jsx";
@@ -9,35 +8,19 @@ import Message from "../components/Message.jsx";
 export default function ModifierFilm() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { editFilm } = useFilms();
-  const [film, setFilm] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-  const [error, setError] = useState("");
+  const { films, loading, error, modifierFilm } = useContext(FilmContext);
 
-  useEffect(() => {
-    let cancelled = false;
-    api
-      .getFilm(id)
-      .then((data) => !cancelled && setFilm(data))
-      .catch((e) => {
-        if (cancelled) return;
-        if (e.status === 404) setNotFound(true);
-        else setError(e.message);
-      })
-      .finally(() => !cancelled && setLoading(false));
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
+  const film = films.find((f) => String(f.id) === id);
 
-  const handleSubmit = async (data) => {
-    await editFilm(id, { ...data, id: film.id });
-    navigate(`/films/${id}`);
-  };
+  async function handleModifier(filmModifie) {
+    await modifierFilm(film.id, { ...filmModifie, id: film.id });
+    navigate(`/films/${film.id}`);
+  }
 
   if (loading) return <Loader label="Chargement du film…" />;
-  if (notFound)
+  if (error) return <Message type="error">{error}</Message>;
+
+  if (!film)
     return (
       <section className="empty">
         <h1>Film introuvable</h1>
@@ -45,16 +28,15 @@ export default function ModifierFilm() {
         <Link to="/films" className="btn">Retour à la liste</Link>
       </section>
     );
-  if (error) return <Message type="error">{error}</Message>;
 
   return (
     <section>
       <div className="page-head"><h1>Modifier « {film.titre} »</h1></div>
       <FilmForm
         initialValues={film}
-        onSubmit={handleSubmit}
+        onSubmit={handleModifier}
         submitLabel="Enregistrer les modifications"
-        cancelTo={`/films/${id}`}
+        cancelTo={`/films/${film.id}`}
       />
     </section>
   );

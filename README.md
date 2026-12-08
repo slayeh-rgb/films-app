@@ -26,15 +26,20 @@ npm run dev      # http://localhost:5173
 
 > L'API du dépôt expose la ressource `/movies`. Pour changer l'adresse, copiez `.env.example` en `.env` et modifiez `VITE_API_URL`.
 
-## Structure
+## Structure (organisation vue au TP 6)
 ```
 src/
-  api/filmsApi.js          appels fetch (GET, POST, PUT, DELETE)
-  context/                 FilmsContext (films + CRUD), FavorisContext (localStorage)
-  components/              Navbar, FilmCard, FilmForm, FavoriButton, Message, Loader…
-  pages/                   Accueil, ListeFilms, DetailsFilm, AjouterFilm, ModifierFilm, Favoris, NotFound
-  utils/                   validation.js, constants.js
+  services/filmService.js      appels fetch : getFilms, addFilm, updateFilm, deleteFilm
+  context/
+    FilmContext.js             createContext
+    FilmProvider.jsx           films, loading, error, ajouterFilm, modifierFilm, supprimerFilm
+    FavorisContext.js / FavorisProvider.jsx   favoris + localStorage (bonus)
+  components/                  Navbar, FilmCard, FilmForm, FavoriButton, Message, Loader…
+  pages/                     Accueil, ListeFilms, DetailsFilm, AjouterFilm, ModifierFilm, Favoris, NotFound
+  utils/                       validation.js, constants.js
 ```
+Flux : composant → Context (Provider) → service → API REST (json-server) → db.json.
+Les composants n'appellent jamais `fetch()` directement.
 
 ## Routes
 | Route | Page |

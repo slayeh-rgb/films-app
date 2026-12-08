@@ -1,15 +1,16 @@
-import { useFavoris } from "../context/FavorisContext.jsx";
+import { useContext } from "react";
+import { FavorisContext } from "../context/FavorisContext.js";
 import HeartIcon from "./HeartIcon.jsx";
 
 export default function FavoriButton({ filmId, titre, withLabel = false }) {
-  const { isFavori, toggleFavori } = useFavoris();
-  const active = isFavori(filmId);
+  const { estFavori, basculerFavori } = useContext(FavorisContext);
+  const active = estFavori(filmId);
   const label = active ? "Retirer des favoris" : "Ajouter aux favoris";
   return (
     <button
       type="button"
       className={`fav-btn ${active ? "is-active" : ""} ${withLabel ? "fav-btn--label" : ""}`}
-      onClick={() => toggleFavori(filmId)}
+      onClick={() => basculerFavori(filmId)}
       aria-pressed={active}
       aria-label={`${label} : ${titre}`}
       title={label}

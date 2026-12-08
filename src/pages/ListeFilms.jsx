@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useFilms } from "../context/FilmsContext.jsx";
+import { FilmContext } from "../context/FilmContext.js";
 import { GENRES } from "../utils/constants.js";
 import FilmCard from "../components/FilmCard.jsx";
 import Loader from "../components/Loader.jsx";
 import Message from "../components/Message.jsx";
 
 export default function ListeFilms() {
-  const { films, loading, error, loadFilms } = useFilms();
+  const { films, loading, error, chargerFilms } = useContext(FilmContext);
   const location = useLocation();
   const flash = location.state?.message;
 
@@ -51,7 +51,7 @@ export default function ListeFilms() {
 
       {loading && <Loader label="Chargement des films…" />}
       {error && (
-        <Message type="error" action={<button className="btn btn--ghost btn--sm" onClick={loadFilms}>Réessayer</button>}>
+        <Message type="error" action={<button className="btn btn--ghost btn--sm" onClick={chargerFilms}>Réessayer</button>}>
           {error}
         </Message>
       )}
