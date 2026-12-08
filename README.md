@@ -1,27 +1,51 @@
-# CinéCatalogue : gestion de films (React + Vite)
+# CinéCatalogue – Application web de gestion des films
+
+Mini-projet React.js : catalogue de films avec recherche, filtre par genre, détails, CRUD via API REST et favoris (bonus).
+
+## Membres du groupe
+- Nom Prénom 1
+- Nom Prénom 2
 
 ## Technologies
-HTML5/CSS3, JavaScript, React 18, Vite, React Router, Context API, Fetch API, Git/GitHub.
+HTML5 / CSS3 · JavaScript · React 18 · Vite · React Router 6 · Context API · Fetch API · Git/GitHub
 
 ## Lancement
-1. API (dans un premier terminal) :
-   ```
-   git clone https://github.com/sirineelayeb/api-films.git
-   cd api-films && npm install && npm start     # http://localhost:3000/films
-   ```
-2. Application (dans un second terminal) :
-   ```
-   npm install
-   npm run dev                                   # http://localhost:5173
-   ```
+
+1. **API** (premier terminal)
+```bash
+git clone https://github.com/sirineelayeb/api-films.git
+cd api-films
+npm install
+npm start        # http://localhost:3000/movies
+```
+2. **Application** (second terminal)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+> L'API du dépôt expose la ressource `/movies`. Pour changer l'adresse, copiez `.env.example` en `.env` et modifiez `VITE_API_URL`.
 
 ## Structure
-- `src/api/` : appels REST (GET, POST, PUT, DELETE)
-- `src/context/` : FilmsContext (données + CRUD) et FavoritesContext (favoris + localStorage)
-- `src/components/` : Navbar, Footer, FilmCard, FilmForm, FavoriteButton
-- `src/pages/` : Home, FilmsList, FilmDetails, AddFilm, EditFilm, Favorites, NotFound
-- `src/utils/validation.js` : règles de validation du formulaire
+```
+src/
+  api/filmsApi.js          appels fetch (GET, POST, PUT, DELETE)
+  context/                 FilmsContext (films + CRUD), FavorisContext (localStorage)
+  components/              Navbar, FilmCard, FilmForm, FavoriButton, Message, Loader…
+  pages/                   Accueil, ListeFilms, DetailsFilm, AjouterFilm, ModifierFilm, Favoris, NotFound
+  utils/                   validation.js, constants.js
+```
 
-## Membres
-- Nom 1
-- Nom 2
+## Routes
+| Route | Page |
+|---|---|
+| `/` | Accueil |
+| `/films` | Liste, recherche, filtre |
+| `/films/:id` | Détails, modifier, supprimer (avec confirmation) |
+| `/films/ajouter` | Ajout |
+| `/films/modifier/:id` | Modification |
+| `/favoris` | Mes favoris (bonus) |
+| `*` | 404 |
+
+## Captures d'écran
+_À ajouter (accueil, liste, détails, formulaire avec erreurs, favoris)._

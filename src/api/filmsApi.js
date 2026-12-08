@@ -1,24 +1,37 @@
-const API_URL = "http://localhost:3000/films";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/movies";
 
-async function request(url, options) {
-  const res = await fetch(url, options);
-  if (res.status === 404) {
-    const err = new Error("Introuvable");
-    err.status = 404;
-    throw err;
+async function request(url, options = {}) {
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: { "Content-Type": "application/json" },
+      ...options,
+    });
+  } catch {
+    throw new Error(
+      "Impossible de joindre l'API. Vérifiez qu'elle est lancée (npm start dans api-films)."
+    );
   }
-  if (!res.ok) throw new Error(`Erreur serveur (${res.status})`);
-  return res.status === 204 ? null : res.json();
-}
 
-const json = (method, body) => ({
-  method,
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-});
+  if (!res.ok) {
+    let message = `Erreur ${res.status}`;
+    try {
+      const data = await res.json();
+      if (Array.isArray(data.errors)) message = data.errors.join(" ");
+    } catch {
+      /* corps vide */
+    }
+    const error = new Error(message);
+    error.status = res.status;
+    throw error;
+  }
+  return res.json();
+}
 
 export const getFilms = () => request(API_URL);
 export const getFilm = (id) => request(`${API_URL}/${id}`);
-export const createFilm = (film) => request(API_URL, json("POST", film));
-export const updateFilm = (id, film) => request(`${API_URL}/${id}`, json("PUT", film));
+export const createFilm = (film) =>
+  request(API_URL, { method: "POST", body: JSON.stringify(film) });
+export const updateFilm = (id, film) =>
+  request(`${API_URL}/${id}`, { method: "PUT", body: JSON.stringify(film) });
 export const deleteFilm = (id) => request(`${API_URL}/${id}`, { method: "DELETE" });

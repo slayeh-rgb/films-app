@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import * as api from "../api/filmsApi.js";
+import * as api from "../api/filmsApi";
 
 const FilmsContext = createContext(null);
 
@@ -13,16 +13,18 @@ export function FilmsProvider({ children }) {
     setError("");
     try {
       setFilms(await api.getFilms());
-    } catch {
-      setError("Impossible de charger les films. Vérifiez que l'API est lancée (npm start dans api-films).");
+    } catch (e) {
+      setError(e.message);
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => { loadFilms(); }, [loadFilms]);
+  useEffect(() => {
+    loadFilms();
+  }, [loadFilms]);
 
-  // Chaque opération passe par l'API, puis met à jour l'état local avec la réponse
+  // Les opérations passent obligatoirement par l'API, puis on met à jour l'état local.
   const addFilm = async (data) => {
     const created = await api.createFilm(data);
     setFilms((prev) => [...prev, created]);
@@ -41,7 +43,9 @@ export function FilmsProvider({ children }) {
   };
 
   return (
-    <FilmsContext.Provider value={{ films, loading, error, loadFilms, addFilm, editFilm, removeFilm }}>
+    <FilmsContext.Provider
+      value={{ films, loading, error, loadFilms, addFilm, editFilm, removeFilm }}
+    >
       {children}
     </FilmsContext.Provider>
   );
