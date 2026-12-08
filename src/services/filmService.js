@@ -45,7 +45,6 @@ export async function updateFilm(id, film) {
   return await response.json();
 }
 
-// Supprimer un film (DELETE)
 export async function deleteFilm(id) {
   const response = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
